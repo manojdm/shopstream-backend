@@ -1,0 +1,17 @@
+name: shopstream
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: shopstream-postgres
+    environment:
+      POSTGRES_USER: shopstream
+      POSTGRES_PASSWORD: shopstream
+      POSTGRES_DB: shopstream
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopstream -d shopstream"]
+      interval: 2s
+      retries: 30
+volumes:
+  pgdata: {}

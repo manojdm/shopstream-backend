@@ -1,0 +1,15 @@
+---
+description: ShopStream API rules for the backend repo
+alwaysApply: true
+---
+
+# ShopStream API
+
+The product spec is `../plan.md` while this folder sits next to it. This app and the storefront stay separate pnpm workspaces. Do not merge them back unless asked. Locked versions stay pinned: NestJS 11, TypeScript 5.9.3, Drizzle 0.45.4, zod 4.6.7, nestjs-zod 5.6.0, pnpm 10.34.9. PostgreSQL 17 + pgvector. Embeddings are OpenAI `text-embedding-3-large` at 1536 dimensions. The LLM is `gpt-4.1-mini`. If a locked decision blocks the work, stop and ask.
+
+- Controllers stay thin. Services throw `DomainError`. Repositories own SQL.
+- Modules talk through exported ports. `pnpm deps:check` must pass. The assistant never imports domain modules; tools call the public HTTP API.
+- Request and response shapes come from `@shopstream/contracts` at `../packages/contracts`. Both apps link that one package. Do not copy it.
+- Money is integer cents until the API mapper.
+- Every outbound call has a timeout. Log failures with context or map them to a typed error.
+- Load env from `.env` in this folder. Postgres comes from `docker-compose.yml` (`pnpm db:up`).

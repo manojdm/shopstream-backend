@@ -1,0 +1,9 @@
+packages:
+  - '.'
+overrides:
+  typescript: 5.9.3
+  zod: 4.6.7
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@swc/core'
+  - esbuild
